@@ -752,7 +752,7 @@ const csvCell = v => {
   if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 };
-function exportCsv() {
+async function exportCsv() {
   const list = periodTxns().slice().sort((a, b) => a.date.localeCompare(b.date)), s = summarize(list), code = CURRENCY_CODES[state.currency];
   const rows = [
     ['WealthFlow Budget Studio — Report'], ['Period', periodLabel()], ['Currency', code], ['Generated', todayStr()],
@@ -762,11 +762,19 @@ function exportCsv() {
     ...list.map(t => [t.date, t.title, t.type === 'income' ? 'Income' : 'Expense', t.category, t.amount.toFixed(2), code])
   ];
   const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url; a.download = `wealthflow-report-${state.period}.csv`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  const name = `wealthflow-report-${state.period}.csv`;
+  let saved = false;
+  try {
+    const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (dl) { await dl.save({ filename: name, data: new Blob([csv], { type: 'text/csv;charset=utf-8' }) }); saved = true; }
+  } catch (e) { toast('Export was cancelled'); return; }
+  if (!saved) {
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
   toast(`Exported ${list.length} transaction${list.length === 1 ? '' : 's'} (${periodLabel()})`);
 }
 
