@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>WealthFlow Budget Studio</title>
+<meta name="claude:search" content="WealthFlow Budget Studio is an interactive personal budget and expense tracker dashboard. Add income and expenses, filter transactions, set a monthly budget limit, and view a donut category chart and an income vs. expenses bar chart. Emerald green accent with light and dark themes; similar to a finance or budgeting app.">
 <style>
 :root{
   --accent:#059669;
@@ -197,7 +198,7 @@ dialog .acts{display:flex;justify-content:flex-end;gap:10px}
       <label class="sr" for="currency">Currency</label>
       <select id="currency" title="Currency">
         <option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option>
-        <option value="AED">AED</option><option value="SAR">SAR</option>
+        <option value="AED">AED</option><option value="SAR">SAR</option><option value="฿">฿ THB</option>
       </select>
       <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle light / dark theme"></button>
       <button class="btn" id="resetBtn" type="button" title="Restore the sample transactions">
@@ -323,7 +324,7 @@ const CAT_COLOR = {
   'Entertainment':'#f43f5e','Savings':'#10b981','Salary':'#059669','Freelance':'#14b8a6','Investments':'#3b82f6','Other Income':'#84cc16'
 };
 const catColor = c => CAT_COLOR[c] || '#94a3b8';
-const CURRENCY_CODES = {'$':'USD','€':'EUR','£':'GBP','AED':'AED','SAR':'SAR'};
+const CURRENCY_CODES = {"$":"USD","€":"EUR","£":"GBP","AED":"AED","SAR":"SAR","฿":"THB"};
 const ACCENTS = [
   {id:'emerald', name:'Emerald Green', hex:'#059669'}, {id:'blue', name:'Ocean Blue', hex:'#2563eb'},
   {id:'violet', name:'Violet', hex:'#7c3aed'}, {id:'rose', name:'Rose', hex:'#e11d48'},
